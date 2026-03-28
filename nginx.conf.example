@@ -1,0 +1,18 @@
+server {
+    listen 80;
+    root /usr/share/nginx/html;
+    index index.html;
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    location /plex-api/ {
+        proxy_pass http://YOUR_PLEX_IP:32400/;
+        proxy_set_header Host $proxy_host;
+        proxy_set_header Accept application/json;
+        proxy_set_header X-Plex-Token YOUR_PLEX_TOKEN;
+        proxy_pass_request_headers on;
+        proxy_buffering off;
+    }
+}
